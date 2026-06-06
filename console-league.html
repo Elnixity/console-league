@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Console League</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #E8213B;
+    --red-dark: #B01A2D;
+    --red-dim: rgba(232,33,59,0.12);
+    --bg: #0D0D0F;
+    --bg2: #141418;
+    --bg3: #1C1C22;
+    --border: rgba(255,255,255,0.07);
+    --text: #F0EEE8;
+    --muted: #7A7A85;
+  }
+
+
+  /* BANNER */
+  #site-banner {
+    display: none;
+    background: var(--red);
+    color: #fff;
+    text-align: center;
+    padding: 10px 2rem;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    position: relative;
+    line-height: 1.4;
+  }
+
+  #site-banner a { color: #fff; text-decoration: underline; }
+
+  #banner-close {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    padding: 0 4px;
+    transition: color 0.15s;
+  }
+
+  #banner-close:hover { color: #fff; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 60px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(13,13,15,0.96);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+  }
+
+  .logo span { color: var(--red); }
+
+  .nav-links {
+    display: flex;
+    gap: 0;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links li a {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0 1rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .nav-links li a:hover,
+  .nav-links li a.active {
+    color: var(--text);
+    border-bottom-color: var(--red);
+  }
+
+  .nav-cta {
+    background: var(--red) !important;
+    color: #fff !important;
+    border-radius: 4px !important;
+    height: 36px !important;
+    margin-left: 0.75rem;
+    border-bottom: none !important;
+    padding: 0 1.25rem !important;
+    transition: background 0.15s !important;
+  }
+
+  .nav-cta:hover { background: var(--red-dark) !important; border-bottom-color: transparent !important; }
+
+  .discord-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #5865F2 !important;
+    color: #fff !important;
+    border-radius: 4px !important;
+    height: 36px !important;
+    margin-left: 0.5rem;
+    border-bottom: none !important;
+    padding: 0 1rem !important;
+    font-size: 13px !important;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+
+  .discord-nav:hover { background: #4752C4 !important; border-bottom-color: transparent !important; }
+
+  /* SECTIONS */
+  section {
+    display: none;
+    animation: fadeIn 0.2s ease;
+  }
+
+  section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-inner {
+    padding: 3rem 2rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 400px;
+    background: radial-gradient(ellipse at center top, rgba(232,33,59,0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(60px, 11vw, 100px);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em { font-style: normal; color: var(--red); }
+
+  .hero p {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 460px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.65;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-primary:hover { background: var(--red-dark); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 12px 28px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.04); }
+
+  .btn-discord {
+    background: #5865F2;
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-discord:hover { background: #4752C4; }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-item {
+    padding: 1.5rem 1.25rem;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 36px;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 5px;
+  }
+
+  /* HOME CONTENT */
+  .home-content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+
+  .section-heading {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 26px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .event-card {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 10px;
+    transition: border-color 0.15s;
+    cursor: pointer;
+  }
+
+  .event-card:hover { border-color: rgba(255,255,255,0.16); }
+
+  .event-date {
+    text-align: center;
+    background: var(--red-dim);
+    border: 1px solid rgba(232,33,59,0.22);
+    border-radius: 4px;
+    padding: 8px 4px;
+  }
+
+  .event-month {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .event-day {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  .event-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.02em;
+    color: var(--text);
+  }
+
+  .event-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .event-badge {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .badge-open { background: rgba(20,180,80,0.1); color: #4DD68C; border: 1px solid rgba(20,180,80,0.2); }
+  .badge-soon { background: rgba(232,33,59,0.1); color: #E8213B; border: 1px solid rgba(232,33,59,0.2); }
+  .badge-done { background: rgba(120,120,130,0.1); color: var(--muted); border: 1px solid var(--border); }
+
+  /* DISCORD BANNER */
+  .discord-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: rgba(88,101,242,0.08);
+    border: 1px solid rgba(88,101,242,0.2);
+    border-radius: 6px;
+    margin-top: 2rem;
+  }
+
+  .discord-banner-text { font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .discord-banner-text strong { color: var(--text); font-weight: 500; display: block; margin-bottom: 2px; }
+
+  /* PAGE HERO */
+  .page-hero {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-hero h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 42px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .page-hero p {
+    font-size: 15px;
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.6;
+  }
+
+  /* BRACKET */
+  .bracket-placeholder {
+    background: var(--bg2);
+    border: 1px dashed rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .bracket-placeholder p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 400px;
+    margin: 0 auto;
+    line-height: 1.65;
+  }
+
+  .bracket-placeholder code {
+    display: inline-block;
+    margin-top: 14px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--red);
+    font-family: 'Courier New', monospace;
+  }
+
+  .bracket-icon {
+    font-size: 48px;
+    margin-bottom: 1rem;
+    opacity: 0.15;
+    display: block;
+  }
+
+  /* FORM */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  input[type="text"],
+  input[type="email"],
+  select,
+  textarea {
+    background: var(--bg2);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--red);
+  }
+
+  select option { background: #1C1C22; }
+  textarea { resize: vertical; min-height: 80px; }
+
+  .form-note {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 2rem 0;
+  }
+
+  /* SUCCESS MESSAGE */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 3rem 2rem;
+    background: rgba(20,180,80,0.06);
+    border: 1px solid rgba(20,180,80,0.18);
+    border-radius: 6px;
+    margin-top: 2rem;
+  }
+
+  .success-msg h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #4DD68C;
+    margin-bottom: 0.5rem;
+  }
+
+  .success-msg p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* RULES */
+  .rule-block { margin-bottom: 2.25rem; }
+
+  .rule-block h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rule-block h3::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 16px;
+    background: var(--red);
+    border-radius: 2px;
+  }
+
+  .rule-block ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .rule-block ul li {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .rule-block ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+  }
+
+  /* HALL OF FAME */
+  .results-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .results-table th {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .results-table td {
+    padding: 12px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text);
+    vertical-align: middle;
+  }
+
+  .results-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .place-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+  }
+
+  .place-1 { background: rgba(255,200,50,0.12); color: #FFD040; border: 1px solid rgba(255,200,50,0.22); }
+  .place-2 { background: rgba(180,190,200,0.1); color: #B8C2CC; border: 1px solid rgba(180,190,200,0.18); }
+  .place-3 { background: rgba(185,100,50,0.1); color: #C4855A; border: 1px solid rgba(185,100,50,0.18); }
+
+  .empty-state {
+    text-align: center;
+    padding: 5rem 2rem;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .empty-state .trophy { font-size: 52px; display: block; margin-bottom: 1rem; opacity: 0.18; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4rem;
+  }
+
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+
+<!-- ============================================================
+     SITE BANNER — controlled by banner.txt in the same folder
+     To update: edit banner.txt and re-upload it to Neocities.
+     To hide the banner: leave banner.txt completely empty.
+     ============================================================ -->
+<div id="site-banner">
+  <span id="banner-text"></span>
+  <button id="banner-close" aria-label="Close banner">&times;</button>
+</div>
+
+<nav>
+  <div class="logo" onclick="goTo('home')">CONSOLE<span>&nbsp;LEAGUE</span></div>
+  <ul class="nav-links">
+    <li><a href="#" class="active" data-section="home">Home</a></li>
+    <li><a href="#" data-section="bracket">Bracket</a></li>
+    <li><a href="#" data-section="signup">Sign Up</a></li>
+    <li><a href="#" data-section="rules">Rules</a></li>
+    <li><a href="#" data-section="results">Hall of Fame</a></li>
+    <li><a href="#" class="nav-cta" data-section="signup">Register</a></li>
+    <li>
+      <a href="https://discord.gg/5cPN7yXfbT" target="_blank" rel="noopener" class="discord-nav">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13.552 1.076A13.22 13.22 0 0 0 10.26 0a.05.05 0 0 0-.052.025c-.141.254-.298.584-.407.844a12.195 12.195 0 0 0-3.604 0 8.52 8.52 0 0 0-.413-.844A.051.051 0 0 0 5.733 0a13.185 13.185 0 0 0-3.292 1.076.047.047 0 0 0-.021.018C.356 4.064-.213 6.962.066 9.824a.055.055 0 0 0 .021.037 13.276 13.276 0 0 0 3.995 2.02.053.053 0 0 0 .057-.02 9.517 9.517 0 0 0 .819-1.332.052.052 0 0 0-.028-.072 8.748 8.748 0 0 1-1.249-.595.053.053 0 0 1-.005-.088c.084-.063.168-.128.248-.194a.05.05 0 0 1 .052-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007c.08.066.164.131.248.194a.053.053 0 0 1-.004.088c-.399.233-.813.43-1.25.594a.052.052 0 0 0-.027.073c.24.466.514.909.818 1.331a.052.052 0 0 0 .056.021 13.235 13.235 0 0 0 4.001-2.02.053.053 0 0 0 .021-.036c.334-3.451-.559-6.449-2.366-9.73a.041.041 0 0 0-.02-.019ZM5.35 8.033c-.777 0-1.417-.714-1.417-1.59 0-.877.627-1.591 1.417-1.591.796 0 1.43.72 1.417 1.59 0 .877-.627 1.591-1.417 1.591Zm5.239 0c-.776 0-1.416-.714-1.416-1.59 0-.877.626-1.591 1.416-1.591.797 0 1.43.72 1.417 1.59 0 .877-.62 1.591-1.417 1.591Z"/>
+        </svg>
+        Discord
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero">
+    <p class="eyebrow">Season 1 &mdash; Now Open</p>
+    <h1>CONSOLE<br><em>LEAGUE</em></h1>
+    <p>Any game. Every platform. One league. Sign your team up, get placed in the bracket, and compete.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary" onclick="goTo('signup'); return false;">Register Your Team</a>
+      <a href="#" class="btn-ghost" onclick="goTo('bracket'); return false;">View Bracket</a>
+      <a href="https://discord.gg/5cPN7yXfbT" target="_blank" rel="noopener" class="btn-discord">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+          <path d="M13.552 1.076A13.22 13.22 0 0 0 10.26 0a.05.05 0 0 0-.052.025c-.141.254-.298.584-.407.844a12.195 12.195 0 0 0-3.604 0 8.52 8.52 0 0 0-.413-.844A.051.051 0 0 0 5.733 0a13.185 13.185 0 0 0-3.292 1.076.047.047 0 0 0-.021.018C.356 4.064-.213 6.962.066 9.824a.055.055 0 0 0 .021.037 13.276 13.276 0 0 0 3.995 2.02.053.053 0 0 0 .057-.02 9.517 9.517 0 0 0 .819-1.332.052.052 0 0 0-.028-.072 8.748 8.748 0 0 1-1.249-.595.053.053 0 0 1-.005-.088c.084-.063.168-.128.248-.194a.05.05 0 0 1 .052-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007c.08.066.164.131.248.194a.053.053 0 0 1-.004.088c-.399.233-.813.43-1.25.594a.052.052 0 0 0-.027.073c.24.466.514.909.818 1.331a.052.052 0 0 0 .056.021 13.235 13.235 0 0 0 4.001-2.02.053.053 0 0 0 .021-.036c.334-3.451-.559-6.449-2.366-9.73a.041.041 0 0 0-.02-.019ZM5.35 8.033c-.777 0-1.417-.714-1.417-1.59 0-.877.627-1.591 1.417-1.591.796 0 1.43.72 1.417 1.59 0 .877-.627 1.591-1.417 1.591Zm5.239 0c-.776 0-1.416-.714-1.416-1.59 0-.877.626-1.591 1.416-1.591.797 0 1.43.72 1.417 1.59 0 .877-.62 1.591-1.417 1.591Z"/>
+        </svg>
+        Join Discord
+      </a>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">0</div>
+      <div class="stat-label">Teams Registered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">0</div>
+      <div class="stat-label">Matches Played</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">0</div>
+      <div class="stat-label">Tournaments Run</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">&mdash;</div>
+      <div class="stat-label">Current Champion</div>
+    </div>
+  </div>
+
+  <div class="home-content">
+    <h3 class="section-heading">Upcoming Events</h3>
+
+    <div class="event-card" onclick="goTo('signup')">
+      <div class="event-date">
+        <div class="event-month">Jul</div>
+        <div class="event-day">12</div>
+      </div>
+      <div>
+        <div class="event-name">Summer Smash &mdash; Season 1</div>
+        <div class="event-meta">Open Format &middot; Double Elimination &middot; All Consoles</div>
+      </div>
+      <span class="event-badge badge-open">Signups Open</span>
+    </div>
+
+    <div class="event-card">
+      <div class="event-date">
+        <div class="event-month">Aug</div>
+        <div class="event-day">09</div>
+      </div>
+      <div>
+        <div class="event-name">FPS Throwdown</div>
+        <div class="event-meta">FPS Only &middot; Single Elimination &middot; 16 Teams Max</div>
+      </div>
+      <span class="event-badge badge-soon">Coming Soon</span>
+    </div>
+
+    <div class="discord-banner">
+      <div class="discord-banner-text">
+        <strong>Join the Console League Discord</strong>
+        Get bracket updates, match pings, and connect with other competitors.
+      </div>
+      <a href="https://discord.gg/5cPN7yXfbT" target="_blank" rel="noopener" class="btn-discord" style="white-space:nowrap; padding: 10px 20px; font-size: 14px;">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+          <path d="M13.552 1.076A13.22 13.22 0 0 0 10.26 0a.05.05 0 0 0-.052.025c-.141.254-.298.584-.407.844a12.195 12.195 0 0 0-3.604 0 8.52 8.52 0 0 0-.413-.844A.051.051 0 0 0 5.733 0a13.185 13.185 0 0 0-3.292 1.076.047.047 0 0 0-.021.018C.356 4.064-.213 6.962.066 9.824a.055.055 0 0 0 .021.037 13.276 13.276 0 0 0 3.995 2.02.053.053 0 0 0 .057-.02 9.517 9.517 0 0 0 .819-1.332.052.052 0 0 0-.028-.072 8.748 8.748 0 0 1-1.249-.595.053.053 0 0 1-.005-.088c.084-.063.168-.128.248-.194a.05.05 0 0 1 .052-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007c.08.066.164.131.248.194a.053.053 0 0 1-.004.088c-.399.233-.813.43-1.25.594a.052.052 0 0 0-.027.073c.24.466.514.909.818 1.331a.052.052 0 0 0 .056.021 13.235 13.235 0 0 0 4.001-2.02.053.053 0 0 0 .021-.036c.334-3.451-.559-6.449-2.366-9.73a.041.041 0 0 0-.02-.019ZM5.35 8.033c-.777 0-1.417-.714-1.417-1.59 0-.877.627-1.591 1.417-1.591.796 0 1.43.72 1.417 1.59 0 .877-.627 1.591-1.417 1.591Zm5.239 0c-.776 0-1.416-.714-1.416-1.59 0-.877.626-1.591 1.416-1.591.797 0 1.43.72 1.417 1.59 0 .877-.62 1.591-1.417 1.591Z"/>
+        </svg>
+        Join Now
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BRACKET -->
+<section id="bracket">
+  <div class="section-inner">
+    <div class="page-hero">
+      <h2>Tournament Bracket</h2>
+      <p>Live bracket updates as matches are played. Powered by Challonge — paste your embed code below when the tournament is live.</p>
+    </div>
+
+    <!-- REPLACE THIS BLOCK with your Challonge embed code when live -->
+    <div class="bracket-placeholder">
+      <span class="bracket-icon">&#9881;</span>
+      <p>No active bracket yet. Once your tournament is created on Challonge, replace this block with your embed code and the bracket will appear here live.</p>
+      <code>&lt;!-- Paste Challonge embed here --&gt;</code>
+    </div>
+    <!-- END BRACKET PLACEHOLDER -->
+
+  </div>
+</section>
+
+<!-- SIGN UP -->
+<section id="signup">
+  <div class="section-inner">
+    <div class="page-hero">
+      <h2>Register Your Team</h2>
+      <p>Fill out the form below to enter the next tournament. You'll get a confirmation ping in the Console League Discord once your spot is confirmed.</p>
+    </div>
+
+    <!--
+      FORMSPREE SETUP — takes 2 minutes:
+      1. Go to https://formspree.io and create a free account
+      2. Create a new form — copy your form endpoint (looks like https://formspree.io/f/xxxxxxxx)
+      3. Replace the action URL below with your endpoint
+      Done — every submission will hit your email inbox.
+    -->
+    <form
+      id="reg-form"
+      action="https://formspree.io/f/YOUR_FORM_ID"
+      method="POST"
+    >
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="team_name">Team Name</label>
+          <input type="text" id="team_name" name="team_name" placeholder="e.g. Silent Storm" required>
+        </div>
+        <div class="form-group">
+          <label for="captain">Team Captain Gamertag</label>
+          <input type="text" id="captain" name="captain_gamertag" placeholder="Your gamertag" required>
+        </div>
+        <div class="form-group">
+          <label for="discord">Discord Username</label>
+          <input type="text" id="discord" name="discord_username" placeholder="username" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="For confirmation" required>
+        </div>
+        <div class="form-group">
+          <label for="platform">Console Platform</label>
+          <select id="platform" name="platform" required>
+            <option value="">Select platform</option>
+            <option>Xbox</option>
+            <option>PlayStation</option>
+            <option>Nintendo Switch</option>
+            <option>Cross-Platform</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="tournament">Tournament</label>
+          <select id="tournament" name="tournament" required>
+            <option value="">Select event</option>
+            <option>Summer Smash — Season 1 (Jul 12)</option>
+            <option>FPS Throwdown (Aug 9)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="team_size">Team Size</label>
+          <select id="team_size" name="team_size" required>
+            <option value="">Select size</option>
+            <option>Solo (1v1)</option>
+            <option>Duo (2v2)</option>
+            <option>Squad (4v4)</option>
+            <option>Full Squad (5v5+)</option>
+          </select>
+        </div>
+        <div class="form-group"></div>
+        <div class="form-group full">
+          <label for="teammates">Teammate Gamertags</label>
+          <textarea id="teammates" name="teammates" placeholder="List each teammate's gamertag, one per line (leave blank if solo)"></textarea>
+        </div>
+        <div class="form-group full">
+          <label for="notes">Anything Else?</label>
+          <textarea id="notes" name="notes" placeholder="Questions, scheduling conflicts, etc." style="min-height:60px;"></textarea>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <p class="form-note">Signups close 48 hours before the tournament. Make sure you've joined the <a href="https://discord.gg/5cPN7yXfbT" target="_blank" rel="noopener" style="color: var(--text);">Console League Discord</a> before submitting — bracket placement info will be shared there.</p>
+      <div style="margin-top: 1.25rem;">
+        <button type="submit" class="btn-primary">Submit Registration</button>
+      </div>
+    </form>
+
+    <div class="success-msg" id="success-msg">
+      <h3>You're Registered!</h3>
+      <p>Your team has been submitted. Check the <a href="https://discord.gg/5cPN7yXfbT" target="_blank" rel="noopener" style="color:#4DD68C;">Console League Discord</a> for bracket placement and match info closer to the event.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="rules">
+  <div class="section-inner">
+    <div class="page-hero">
+      <h2>Rules &amp; Format</h2>
+      <p>All participants are expected to read and follow these rules. Updated before each tournament season.</p>
+    </div>
+
+    <div class="rule-block">
+      <h3>General Conduct</h3>
+      <ul>
+        <li>Respect all players, staff, and spectators at all times. Trash talk is part of competition — harassment is not.</li>
+        <li>Any form of cheating, exploiting, or unsportsmanlike behavior is grounds for immediate disqualification.</li>
+        <li>All decisions made by tournament admins are final. Disputes must be raised before results are confirmed.</li>
+        <li>Players found sharing accounts or impersonating another competitor will be banned from future events.</li>
+      </ul>
+    </div>
+
+    <div class="rule-block">
+      <h3>Bracket &amp; Format</h3>
+      <ul>
+        <li>Default format is double elimination unless stated otherwise on the event page.</li>
+        <li>Match results must be reported in the Discord #results channel with screenshot proof.</li>
+        <li>Teams have a 10-minute grace period from scheduled match time before a forfeit is recorded.</li>
+        <li>If a player disconnects mid-match, the match may be replayed at admin discretion if it occurs within the first 2 minutes.</li>
+      </ul>
+    </div>
+
+    <div class="rule-block">
+      <h3>Eligibility</h3>
+      <ul>
+        <li>Participants must be members of the Console League Discord server prior to registration.</li>
+        <li>Rosters are locked 24 hours before the tournament. No substitutions after lock.</li>
+        <li>Players may only compete on one team per tournament.</li>
+        <li>Console League staff and moderators may participate but are ineligible for prizes.</li>
+      </ul>
+    </div>
+
+    <div class="rule-block">
+      <h3>Game-Specific Rules</h3>
+      <ul>
+        <li>Game-specific rulesets are posted in the Discord event thread at least 5 days before the tournament.</li>
+        <li>Default game settings apply unless a custom ruleset is specified.</li>
+        <li>Private lobbies are required for all bracket matches. Sharing lobby codes outside the match is prohibited.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HALL OF FAME -->
+<section id="results">
+  <div class="section-inner">
+    <div class="page-hero">
+      <h2>Hall of Fame</h2>
+      <p>Past tournament results and champions. Every win lives here forever.</p>
+    </div>
+
+    <div class="empty-state">
+      <span class="trophy">&#127942;</span>
+      No results yet — the first champion is still waiting to be crowned.<br>
+      Check back after Season 1 wraps up.
+    </div>
+
+    <!-- SAMPLE ROW — uncomment and fill in after each tournament:
+    <table class="results-table">
+      <thead>
+        <tr>
+          <th>Place</th>
+          <th>Team</th>
+          <th>Tournament</th>
+          <th>Game</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="place-badge place-1">1</div></td>
+          <td>Silent Storm</td>
+          <td>Summer Smash — Season 1</td>
+          <td>Open</td>
+          <td>Jul 12, 2025</td>
+        </tr>
+        <tr>
+          <td><div class="place-badge place-2">2</div></td>
+          <td>Team Vortex</td>
+          <td>Summer Smash — Season 1</td>
+          <td>Open</td>
+          <td>Jul 12, 2025</td>
+        </tr>
+        <tr>
+          <td><div class="place-badge place-3">3</div></td>
+          <td>Ghost Protocol</td>
+          <td>Summer Smash — Season 1</td>
+          <td>Open</td>
+          <td>Jul 12, 2025</td>
+        </tr>
+      </tbody>
+    </table>
+    -->
+
+  </div>
+</section>
+
+<footer>
+  <p>Console League &mdash; <a href="https://discord.gg/5cPN7yXfbT" target="_blank" rel="noopener">discord.gg/5cPN7yXfbT</a></p>
+</footer>
+
+<script>
+
+  // Banner — fetches banner.txt from the same folder
+  // Leave banner.txt empty to hide the banner entirely
+  fetch('banner.txt?v=' + Date.now())
+    .then(r => r.text())
+    .then(text => {
+      const msg = text.trim();
+      if (msg) {
+        document.getElementById('banner-text').textContent = msg;
+        document.getElementById('site-banner').style.display = 'block';
+      }
+    })
+    .catch(() => {});
+
+  document.getElementById('banner-close').addEventListener('click', () => {
+    document.getElementById('site-banner').style.display = 'none';
+  });
+
+  function goTo(sectionId) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-links a[data-section]').forEach(a => a.classList.remove('active'));
+    const target = document.getElementById(sectionId);
+    if (target) target.classList.add('active');
+    document.querySelectorAll(`.nav-links a[data-section="${sectionId}"]`).forEach(a => a.classList.add('active'));
+    window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll('.nav-links a[data-section]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      goTo(a.dataset.section);
+    });
+  });
+
+  // Formspree AJAX submission
+  const form = document.getElementById('reg-form');
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    btn.textContent = 'Submitting...';
+    btn.disabled = true;
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('success-msg').style.display = 'block';
+      } else {
+        btn.textContent = 'Error — Try Again';
+        btn.disabled = false;
+      }
+    } catch {
+      btn.textContent = 'Error — Try Again';
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
